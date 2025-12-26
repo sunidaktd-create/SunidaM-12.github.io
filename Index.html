@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Automotive - อะไหล่ซิ่ง ไดชาร์จ ไดสตาร์ท คุณภาพ OEM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- กำหนดค่าสีและฟอนต์พื้นฐาน -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0f0f0f',
+                            dark: '#18181b',
+                            primary: '#ffa928',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+        
+        .font-racing { font-style: italic; }
+
+        .hero-bg {
+            /* ========================================================================== */
+            /* [REMARK 1] แก้ไขรูปพื้นหลัง (Background Image) */
+            /* เปลี่ยน Link ใน url('...') เป็น Link รูปภาพของคุณ หรือ Path ไฟล์ในเครื่อง */
+            /* ========================================================================== */
+            background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(15,15,15,0.95)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1f1f1f; }
+        ::-webkit-scrollbar-thumb { background: #ffa928; border-radius: 4px; }
+
+        /* Hover Effects */
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 169, 40, 0.15);
+            border-color: #ffa928;
+        }
+
+        /* Brand Logo Box */
+        .brand-box {
+            transition: all 0.3s ease;
+            filter: grayscale(100%);
+            opacity: 0.7;
+        }
+        .brand-box:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+            background-color: #1a1a1a;
+            border-color: #ffa928;
+        }
+        
+        /* Floating Line Button */
+        .floating-line {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(6, 199, 85, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(6, 199, 85, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 199, 85, 0); }
+        }
+        
+        ::selection {
+            background-color: #ffa928;
+            color: #000;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen">
+
+    <!-- Top Bar -->
+    <div class="bg-brand-primary text-brand-black text-xs py-1 px-4 hidden md:block font-bold">
+        <div class="container mx-auto flex justify-between items-center">
+            <span><i class="fa-solid fa-bell mr-2"></i> ศูนย์รวมอะไหล่รถยนต์ ไดชาร์จ ไดสตาร์ท ราคาส่งทั่วไทย</span>
+            <div class="flex gap-4 items-center">
+                <span><i class="fa-solid fa-phone mr-1"></i> 02-XXX-XXXX</span>
+                <span><i class="fa-brands fa-line mr-1"></i> @domauto</span>
+                <span class="text-black/30">|</span>
+                <a href="#" class="flex items-center gap-1 hover:text-white transition">
+                    <i class="fa-solid fa-bag-shopping"></i> Shopee
+                </a>
+                <a href="#" class="flex items-center gap-1 hover:text-white transition">
+                    <i class="fa-solid fa-store"></i> Lazada
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-brand-black text-white shadow-lg sticky top-0 z-50 border-b-2 border-brand-primary">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                
+                <!-- ========================================================================== -->
+                <!-- [REMARK 2] แก้ไขโลโก้ตรงนี้ (Navbar) -->
+                <!-- เปลี่ยนเป็นรูป WH-Logo-1.png จาก Link ที่ให้มาแล้วครับ -->
+                <!-- ========================================================================== -->
+                <img src="https://img2.pic.in.th/WH-Logo-1.png" alt="DOM Automotive" class="h-10 md:h-12 w-auto object-contain">
+                
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 text-sm font-semibold items-center uppercase tracking-wide">
+                <a href="#" class="hover:text-brand-primary transition">หน้าแรก</a>
+                <a href="#brands" class="hover:text-brand-primary transition">ค้นหาตามรุ่นรถ</a>
+                <a href="#products" class="hover:text-brand-primary transition">สินค้า</a>
+                <a href="#knowledge" class="hover:text-brand-primary transition">สาระน่ารู้</a>
+                <a href="#contact" class="hover:text-brand-primary transition">ติดต่อเรา</a>
+            </div>
+
+            <!-- Login / Agent Button -->
+            <div class="hidden md:block">
+                <a href="#" class="border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-black font-bold py-2 px-6 skew-x-[-10deg] inline-block transition duration-300">
+                    <span class="skew-x-[10deg] inline-block text-sm"><i class="fa-solid fa-right-to-bracket mr-2"></i>เข้าสู่ระบบตัวแทน</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 p-4 border-t border-gray-800">
+            <a href="#" class="block py-3 border-b border-gray-800 hover:text-brand-primary">หน้าแรก</a>
+            <a href="#brands" class="block py-3 border-b border-gray-800 hover:text-brand-primary">ค้นหาตามรุ่นรถ</a>
+            <a href="#products" class="block py-3 border-b border-gray-800 hover:text-brand-primary">สินค้า</a>
+            <a href="#knowledge" class="block py-3 border-b border-gray-800 hover:text-brand-primary">สาระน่ารู้</a>
+            <a href="#contact" class="block py-3 hover:text-brand-primary">ติดต่อเรา</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white py-20 md:py-32 relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <div class="inline-block bg-brand-primary text-black text-xs font-bold px-4 py-1 mb-6 rounded-full uppercase tracking-wider shadow-lg">
+                The Best Auto Parts Distributor
+            </div>
+            <h1 class="text-3xl md:text-6xl font-bold mb-6 leading-tight italic uppercase drop-shadow-lg">
+                ครบเครื่องเรื่อง <span class="text-brand-primary">ไดชาร์จ-ไดสตาร์ท</span><br/>
+                <span class="text-white text-2xl md:text-4xl font-light not-italic mt-2 block">คุณภาพเทียบแท้ มาตรฐาน OEM</span>
+            </h1>
+            
+            <!-- Advanced Search Box -->
+            <div class="max-w-4xl mx-auto bg-white/10 backdrop-blur-md p-4 rounded-lg border border-white/20 mt-10 shadow-2xl">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <select class="bg-brand-black/80 text-white border border-gray-600 rounded px-4 py-3 flex-1 focus:outline-none focus:border-brand-primary">
+                        <option>เลือกยี่ห้อรถ (Make)</option>
+                        <option>Toyota</option>
+                        <option>Isuzu</option>
+                        <option>Honda</option>
+                        <option>Mitsubishi</option>
+                    </select>
+                    <select class="bg-brand-black/80 text-white border border-gray-600 rounded px-4 py-3 flex-1 focus:outline-none focus:border-brand-primary">
+                        <option>เลือกรุ่นรถ (Model)</option>
+                        <option>Hilux Revo</option>
+                        <option>D-Max</option>
+                        <option>Civic</option>
+                    </select>
+                    <input type="text" placeholder="หรือพิมพ์ชื่อสินค้า..." class="bg-white text-gray-900 border-none rounded px-4 py-3 flex-[2] focus:outline-none placeholder-gray-500">
+                    <button class="bg-brand-primary hover:bg-white hover:text-brand-primary text-black px-8 py-3 font-bold rounded transition uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg">
+                        <i class="fa-solid fa-search"></i> ค้นหา
+                    </button>
+                </div>
+                <div class="text-left mt-3 text-xs text-gray-300">
+                    <span class="mr-3">คำค้นยอดนิยม:</span>
+                    <a href="#" class="hover:text-brand-primary underline mr-2">ไดชาร์จ D-Max 1.9</a>
+                    <a href="#" class="hover:text-brand-primary underline mr-2">ไดสตาร์ท Vigo</a>
+                    <a href="#" class="hover:text-brand-primary underline">คัทเอาท์ 12V</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Brands Section -->
+    <section id="brands" class="py-12 bg-white border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <h2 class="text-xl font-bold text-brand-black uppercase italic mb-6 text-center">
+                <span class="border-b-4 border-brand-primary pb-1">เลือกอะไหล่ตามยี่ห้อรถ</span>
+            </h2>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+                
+                <!-- ========================================================================== -->
+                <!-- [REMARK 3] แก้ไขโลโก้ยี่ห้อรถ -->
+                <!-- ตัวอย่างนี้ใช้ Text แต่ถ้าจะใช้รูป ให้ลบ <span>...</span> แล้วใส่ <img> แทน -->
+                <!-- ========================================================================== -->
+                
+                <div class="brand-box border border-gray-200 p-4 rounded-lg flex flex-col items-center justify-center cursor-pointer group">
+                    <span class="text-2xl font-bold text-gray-800 group-hover:text-brand-primary">TOYOTA</span>
+                    <span class="text-xs text-gray-500 mt-1">โตโยต้า</span>
+                </div>
+                <div class="brand-box border border-gray-200 p-4 rounded-lg flex flex-col items-center justify-center cursor-pointer group">
+                    <span class="text-2xl font-bold text-gray-800 group-hover:text-brand-primary">ISUZU</span>
+                    <span class="text-xs text-gray-500 mt-1">อีซูซุ</span>
+                </div>
+                <div class="brand-box border border-gray-200 p-4 rounded-lg flex flex-col items-center justify-center cursor-pointer group">
+                    <span class="text-2xl font-bold text-gray-800 group-hover:text-brand-primary">HONDA</span>
+                    <span class="text-xs text-gray-500 mt-1">ฮอนด้า</span>
+                </div>
+                <div class="brand-box border border-gray-200 p-4 rounded-lg flex flex-col items-center justify-center cursor-pointer group">
+                    <span class="text-2xl font-bold text-gray-800 group-hover:text-brand-primary">MITSUBISHI</span>
+                    <span class="text-xs text-gray-500 mt-1">มิตซูบิชิ</span>
+                </div>
+                <div class="brand-box border border-gray-200 p-4 rounded-lg flex flex-col items-center justify-center cursor-pointer group">
+                    <span class="text-2xl font-bold text-gray-800 group-hover:text-brand-primary">FORD</span>
+                    <span class="text-xs text-gray-500 mt-1">ฟอร์ด</span>
+                </div>
+                <div class="brand-box border border-gray-200 p-4 rounded-lg flex flex-col items-center justify-center cursor-pointer group">
+                    <span class="text-2xl font-bold text-gray-800 group-hover:text-brand-primary">NISSAN</span>
+                    <span class="text-xs text-gray-500 mt-1">นิสสัน</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-brand-black cursor-pointer group card-hover relative overflow-hidden text-center">
+                    <div class="w-16 h-16 bg-brand-black text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl group-hover:bg-brand-primary group-hover:text-black transition-colors duration-300">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 italic uppercase">ไดชาร์จ</h3>
+                    <p class="text-sm text-gray-500">Alternator</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-brand-primary cursor-pointer group card-hover relative overflow-hidden text-center">
+                    <div class="w-16 h-16 bg-brand-primary text-black rounded-full flex items-center justify-center mx-auto mb-4 text-2xl group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-power-off"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 italic uppercase">ไดสตาร์ท</h3>
+                    <p class="text-sm text-gray-500">Starter Motor</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-brand-black cursor-pointer group card-hover relative overflow-hidden text-center">
+                    <div class="w-16 h-16 bg-brand-black text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl group-hover:bg-brand-primary group-hover:text-black transition-colors duration-300">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 italic uppercase">แผงไดโอด</h3>
+                    <p class="text-sm text-gray-500">Rectifier</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-brand-black cursor-pointer group card-hover relative overflow-hidden text-center">
+                    <div class="w-16 h-16 bg-brand-black text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl group-hover:bg-brand-primary group-hover:text-black transition-colors duration-300">
+                        <i class="fa-solid fa-tools"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 italic uppercase">อุปกรณ์อื่นๆ</h3>
+                    <p class="text-sm text-gray-500">Accessories</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="bg-brand-dark py-20 text-white relative">
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold italic uppercase tracking-tighter">
+                    Why <span class="text-brand-primary">DOM Automotive?</span>
+                </h2>
+                <div class="w-24 h-1 bg-brand-primary mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-900/50 p-8 rounded border border-gray-800 hover:border-brand-primary transition duration-300 text-center">
+                    <i class="fa-solid fa-shield-alt text-brand-primary text-5xl mb-6 block"></i>
+                    <h4 class="font-bold text-xl mb-3">รับประกัน 1 ปี (Warranty)</h4>
+                    <p class="text-gray-400 text-sm">เสียเปลี่ยนตัวใหม่ภายใน 7 วัน พร้อมดูแลยาวนาน 1 ปีเต็ม</p>
+                </div>
+                <div class="bg-zinc-900/50 p-8 rounded border border-gray-800 hover:border-brand-primary transition duration-300 text-center">
+                    <i class="fa-solid fa-check-double text-brand-primary text-5xl mb-6 block"></i>
+                    <h4 class="font-bold text-xl mb-3">คุณภาพ OEM (Quality)</h4>
+                    <p class="text-gray-400 text-sm">มาตรฐานโรงงานประกอบรถยนต์ จ่ายไฟนิ่ง อายุใช้งานยาวนาน</p>
+                </div>
+                <div class="bg-zinc-900/50 p-8 rounded border border-gray-800 hover:border-white transition duration-300 text-center">
+                    <i class="fa-solid fa-hand-holding-dollar text-white text-5xl mb-6 block"></i>
+                    <h4 class="font-bold text-xl mb-3">ราคาส่ง (Wholesale Price)</h4>
+                    <p class="text-gray-400 text-sm">ราคาดีที่สุดสำหรับอู่และร้านอะไหล่ ช่วยลดต้นทุน เพิ่มกำไร</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-20 container mx-auto px-4 bg-white">
+        <div class="flex justify-between items-center mb-10 border-b border-gray-200 pb-4">
+            <h2 class="text-2xl font-bold text-brand-black uppercase italic">
+                <i class="fa-solid fa-star text-brand-primary mr-2"></i> สินค้าแนะนำ
+            </h2>
+            <a href="#" class="text-sm font-bold text-gray-500 hover:text-brand-primary transition">ดูทั้งหมด ></a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Product Item 1 -->
+            <div class="group relative bg-white border border-gray-200 hover:border-brand-primary transition-all duration-300 shadow-sm hover:shadow-xl rounded-lg overflow-hidden">
+                <div class="absolute top-3 left-3 bg-brand-primary text-black text-[10px] font-bold px-2 py-1 rounded">HOT</div>
+                
+                <!-- ========================================================================== -->
+                <!-- [REMARK 4] แก้ไขรูปสินค้า -->
+                <!-- วิธีแก้: ลบ <i class="..."></i> ออก แล้วใส่ <img> แทน -->
+                <!-- ตัวอย่าง: <img src="images/product1.jpg" class="object-contain h-full w-full" alt="ชื่อสินค้า"> -->
+                <!-- ========================================================================== -->
+                
+                <div class="relative h-48 flex items-center justify-center bg-gray-50 p-4">
+                    <i class="fa-solid fa-car-battery text-gray-300 text-6xl group-hover:scale-110 group-hover:text-gray-500 transition duration-300"></i>
+                </div>
+                <div class="p-4">
+                    <p class="text-xs text-gray-500 mb-1">ISUZU</p>
+                    <h3 class="font-bold text-gray-900 text-md leading-tight group-hover:text-brand-primary transition mb-2">ไดชาร์จ D-Max 1.9 (2020+)</h3>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs text-gray-400 line-through">฿4,500</span>
+                            <span class="block text-brand-primary font-bold text-lg">฿3,XXX</span>
+                        </div>
+                        <button class="bg-brand-black text-white w-8 h-8 rounded flex items-center justify-center hover:bg-brand-primary hover:text-black transition">
+                            <i class="fa-solid fa-cart-shopping text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Item 2 -->
+             <div class="group relative bg-white border border-gray-200 hover:border-brand-primary transition-all duration-300 shadow-sm hover:shadow-xl rounded-lg overflow-hidden">
+                <div class="relative h-48 flex items-center justify-center bg-gray-50 p-4">
+                     <!-- [REMARK 4] แก้ไขรูปสินค้า -->
+                    <i class="fa-solid fa-microchip text-gray-300 text-6xl group-hover:scale-110 group-hover:text-gray-500 transition duration-300"></i>
+                </div>
+                <div class="p-4">
+                    <p class="text-xs text-gray-500 mb-1">TOYOTA</p>
+                    <h3 class="font-bold text-gray-900 text-md leading-tight group-hover:text-brand-primary transition mb-2">แผงไดโอด Vigo Champ</h3>
+                    <div class="flex justify-between items-end">
+                         <div>
+                            <span class="block text-brand-primary font-bold text-lg">฿XXX</span>
+                        </div>
+                        <button class="bg-brand-black text-white w-8 h-8 rounded flex items-center justify-center hover:bg-brand-primary hover:text-black transition">
+                            <i class="fa-solid fa-cart-shopping text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Item 3 -->
+             <div class="group relative bg-white border border-gray-200 hover:border-brand-primary transition-all duration-300 shadow-sm hover:shadow-xl rounded-lg overflow-hidden">
+                 <div class="absolute top-3 left-3 bg-brand-primary text-black text-[10px] font-bold px-2 py-1 rounded">-15%</div>
+                <div class="relative h-48 flex items-center justify-center bg-gray-50 p-4">
+                     <!-- [REMARK 4] แก้ไขรูปสินค้า -->
+                    <i class="fa-solid fa-bolt text-gray-300 text-6xl group-hover:scale-110 group-hover:text-gray-500 transition duration-300"></i>
+                </div>
+                <div class="p-4">
+                    <p class="text-xs text-gray-500 mb-1">TOYOTA</p>
+                    <h3 class="font-bold text-gray-900 text-md leading-tight group-hover:text-brand-primary transition mb-2">ไดสตาร์ท Revo 2.8</h3>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs text-gray-400 line-through">฿3,200</span>
+                            <span class="block text-brand-primary font-bold text-lg">฿2,XXX</span>
+                        </div>
+                        <button class="bg-brand-black text-white w-8 h-8 rounded flex items-center justify-center hover:bg-brand-primary hover:text-black transition">
+                            <i class="fa-solid fa-cart-shopping text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Product Item 4 -->
+             <div class="group relative bg-white border border-gray-200 hover:border-brand-primary transition-all duration-300 shadow-sm hover:shadow-xl rounded-lg overflow-hidden">
+                <div class="relative h-48 flex items-center justify-center bg-gray-50 p-4">
+                     <!-- [REMARK 4] แก้ไขรูปสินค้า -->
+                    <i class="fa-solid fa-cogs text-gray-300 text-6xl group-hover:scale-110 group-hover:text-gray-500 transition duration-300"></i>
+                </div>
+                <div class="p-4">
+                    <p class="text-xs text-gray-500 mb-1">ISUZU</p>
+                    <h3 class="font-bold text-gray-900 text-md leading-tight group-hover:text-brand-primary transition mb-2">คัทเอาท์ TFR 12V</h3>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="block text-brand-primary font-bold text-lg">฿XXX</span>
+                        </div>
+                        <button class="bg-brand-black text-white w-8 h-8 rounded flex items-center justify-center hover:bg-brand-primary hover:text-black transition">
+                            <i class="fa-solid fa-cart-shopping text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge / Blog Section -->
+    <section id="knowledge" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold text-brand-black uppercase italic mb-8 border-l-4 border-brand-primary pl-4">
+                สาระน่ารู้เรื่องรถยนต์
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition">
+                    
+                    <!-- ========================================================================== -->
+                    <!-- [REMARK 5] แก้ไขรูปบทความ (Blog) -->
+                    <!-- วิธีแก้: ลบ <i class="..."></i> และ div ที่ครอบอยู่ทิ้ง แล้วใส่ <img> แทน -->
+                    <!-- ตัวอย่าง: <img src="blog1.jpg" class="h-48 w-full object-cover"> -->
+                    <!-- ========================================================================== -->
+                    
+                    <div class="h-48 bg-gray-300 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image text-3xl"></i></div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-2">วิธีเช็คไดชาร์จเสื่อม ง่ายๆ ด้วยตัวเอง</h4>
+                        <p class="text-sm text-gray-600 mb-4">สังเกตอาการรถสตาร์ทติดยาก ไฟหน้าหรี่ หรือมีเสียงหอน...</p>
+                        <a href="#" class="text-brand-primary text-sm font-bold hover:underline">อ่านเพิ่มเติม</a>
+                    </div>
+                </div>
+                <!-- ... อีก 2 บทความก็แก้แบบเดียวกัน ... -->
+                <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition">
+                     <div class="h-48 bg-gray-300 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image text-3xl"></i></div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-2">คัทเอาท์ 12V กับ 24V ต่างกันอย่างไร?</h4>
+                        <p class="text-sm text-gray-600 mb-4">การเลือกใช้อุปกรณ์ไฟฟ้าให้เหมาะกับระบบไฟของรถ เพื่อความปลอดภัย...</p>
+                        <a href="#" class="text-brand-primary text-sm font-bold hover:underline">อ่านเพิ่มเติม</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition">
+                     <div class="h-48 bg-gray-300 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image text-3xl"></i></div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-lg mb-2">การดูแลรักษาไดสตาร์ทให้ใช้ได้นาน</h4>
+                        <p class="text-sm text-gray-600 mb-4">เทคนิคการบำรุงรักษาและการใช้งานที่ถูกต้อง เพื่อยืดอายุการใช้งาน...</p>
+                        <a href="#" class="text-brand-primary text-sm font-bold hover:underline">อ่านเพิ่มเติม</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-black text-gray-400 py-16 mt-auto border-t-8 border-brand-primary">
+        <div class="container mx-auto px-4 grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-1">
+                <a href="#" class="text-3xl font-bold tracking-wider flex items-center gap-2 text-white mb-6 italic">
+                    
+                    <!-- [REMARK 6] แก้ไขโลโก้ตรงนี้ (Footer) - ทำเหมือนกับส่วน Navbar ข้างบน -->
+                    <img src="https://img2.pic.in.th/WH-Logo-1.png" alt="DOM Automotive" class="h-10 md:h-12 w-auto object-contain">
+                    
+                </a>
+                <p class="text-sm leading-relaxed mb-6 font-light">
+                    ผู้นำเข้าและจัดจำหน่ายอะไหล่ไฟฟ้ารถยนต์คุณภาพสูง <br>
+                    "จบปัญหาไดชาร์จ-ไดสตาร์ท ต้อง DOM Automotive"
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-zinc-800 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition duration-300 rounded"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 bg-zinc-800 flex items-center justify-center hover:bg-[#06C755] hover:text-white transition duration-300 rounded"><i class="fa-brands fa-line text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 bg-zinc-800 flex items-center justify-center hover:bg-brand-primary hover:text-black transition duration-300 rounded" title="Shopee"><i class="fa-solid fa-bag-shopping text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 bg-zinc-800 flex items-center justify-center hover:bg-[#10156e] hover:text-white transition duration-300 rounded" title="Lazada"><i class="fa-solid fa-store text-lg"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-white text-lg font-bold mb-6 italic uppercase tracking-wider">สินค้าของเรา</h3>
+                <ul class="space-y-3 text-sm font-medium">
+                    <li><a href="#" class="hover:text-brand-primary transition flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-primary"></i> ไดชาร์จ (Alternator)</a></li>
+                    <li><a href="#" class="hover:text-brand-primary transition flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-primary"></i> ไดสตาร์ท (Starter)</a></li>
+                    <li><a href="#" class="hover:text-brand-primary transition flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-primary"></i> แผงไดโอด</a></li>
+                    <li><a href="#" class="hover:text-brand-primary transition flex items-center gap-2"><i class="fa-solid fa-caret-right text-brand-primary"></i> คัทเอาท์</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-lg font-bold mb-6 italic uppercase tracking-wider">บริการลูกค้า</h3>
+                <ul class="space-y-3 text-sm font-medium">
+                    <li><a href="#" class="hover:text-brand-primary transition">วิธีการสั่งซื้อ</a></li>
+                    <li><a href="#" class="hover:text-brand-primary transition">แจ้งชำระเงิน</a></li>
+                    <li><a href="#" class="hover:text-brand-primary transition">เงื่อนไขการรับประกัน</a></li>
+                    <li><a href="#" class="hover:text-brand-primary transition">สมัครตัวแทนจำหน่าย</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-lg font-bold mb-6 italic uppercase tracking-wider">Contact Us</h3>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-4">
+                        <i class="fa-solid fa-location-dot text-brand-primary mt-1 text-lg"></i>
+                        <span>123 ถนนวรจักร แขวงบ้านบาตร <br>เขตป้อมปราบศัตรูพ่าย กทม. 10100</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <i class="fa-solid fa-phone text-brand-primary text-lg"></i>
+                        <span class="font-bold text-white text-lg">02-XXX-XXXX</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <i class="fa-brands fa-line text-green-500 text-xl"></i>
+                        <span class="font-bold text-white">@domauto</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-zinc-800 mt-12 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2025 DOM Automotive. Performance Auto Parts.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Line Button -->
+    <a href="#" class="fixed bottom-6 right-6 z-50 floating-line bg-[#06C755] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:scale-110 transition duration-300" title="ติดต่อสอบถามทาง LINE">
+        <i class="fa-brands fa-line"></i>
+    </a>
+
+</body>
+</html>
